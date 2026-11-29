@@ -3,8 +3,5 @@
   users.users.fox = {
     isNormalUser = true;
     home = "/home/fox";
-
-    # Enable ‘sudo’ for the user.
-    extraGroups = [ "wheel" ];
   };
 }

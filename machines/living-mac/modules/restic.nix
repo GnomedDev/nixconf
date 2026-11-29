@@ -12,6 +12,7 @@
       "/var/lib/qBittorrent"
       "/var/lib/nextcloud"
       "/var/lib/unifi"
+      "/var/lib/vaultwarden"
     ];
   };
 }

@@ -28,6 +28,7 @@ in
         # Random stuff
         localsend
         prismlauncher
+        bitwarden-desktop
 
         # LibreOffice
         hunspell

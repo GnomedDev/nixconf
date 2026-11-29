@@ -149,6 +149,7 @@
             ./machines/living-mac/modules/firmware.nix
             ./machines/living-mac/modules/nextcloud.nix
             ./machines/living-mac/modules/aac-board.nix
+            ./machines/living-mac/modules/vaultwarden.nix
             ./machines/living-mac/modules/hardware-configuration.nix
 
             (import "${nixos-hardware.x86_64-linux}/apple/t2")
