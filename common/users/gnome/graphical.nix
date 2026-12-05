@@ -153,6 +153,7 @@ in
       obsidian.enable = true;
       firefox = {
         enable = true;
+        package = pkgs.firefox-bin;
         configPath = lib.mkIf (pkgs.stdenv.targetPlatform.isDarwin) "Library/Application Support/org.nixos.firefox";
       };
     };
