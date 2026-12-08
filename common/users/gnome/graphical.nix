@@ -96,6 +96,8 @@ in
           terminal.shell.program = lib.getExe pkgs.fish;
           # Show diagnostics inline, a'la VSCode Error Lens
           diagnostics.inline.enabled = true;
+          # Don't start old stuff randomly.
+          restore_on_startup = "empty_tab";
           # Sensible tab width
           tab_size = 4;
 
