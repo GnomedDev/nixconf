@@ -36,7 +36,6 @@ in
         hunspellDicts.en_GB-ise
       ]
       ++ lib.optionals pkgs.stdenv.targetPlatform.isDarwin [
-        (pkgs.callPackage ../../packages/azahar-bin.nix { })
         libreoffice-bin
         ghostty-bin
         orbstack
@@ -45,7 +44,6 @@ in
       ]
       ++ lib.optionals pkgs.stdenv.targetPlatform.isLinux [
         libreoffice-qt
-        azahar
       ];
 
     # Add Tailscale Standalone to PATH on MacOS
