@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797032415,
-        "narHash": "sha256-rgIh3cdp8rrkmqcd72NQf1tENKxWWrpHiU9hy3jzNrM=",
+        "lastModified": 1797363863,
+        "narHash": "sha256-40RpwPkakR11PVSTPVH5XNVzieOJeGVTolRKZWnf3kw=",
         "ref": "refs/heads/main",
-        "rev": "90b829c2f61082cacb975abc43481e69c583313e",
-        "revCount": 29,
+        "rev": "8e79e50f925b7bf90e500de8fb7a4a1c9da410c3",
+        "revCount": 30,
         "type": "git",
         "url": "ssh://git@github.com/saltyfoxes/aac-board"
       },
