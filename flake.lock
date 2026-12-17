@@ -30,11 +30,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797294600,
-        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319809,
-        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -132,11 +132,11 @@
     "myEnergiSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1797345489,
-        "narHash": "sha256-4Efrljacg+IPkm17Dyb+87syfYMvmczAez4Zs+K1E0w=",
+        "lastModified": 1797372375,
+        "narHash": "sha256-uU2JISwHWCsVNEQ7f14hU9mirDuX+OOhTeP/YpqYEAE=",
         "owner": "CJNE",
         "repo": "ha-myenergi",
-        "rev": "68fb793f7a8f2fff7ffad3b27bd3494391a452d0",
+        "rev": "aeccfad87332523d1246abc70d92f20a0d94dbd1",
         "type": "github"
       },
       "original": {
@@ -187,11 +187,11 @@
     },
     "nixpkgs-unpatched": {
       "locked": {
-        "lastModified": 1797314405,
-        "narHash": "sha256-070OyFJKnwfggHCSwUrFQzdNRX/P42hYB1GYLnX9HcM=",
-        "rev": "082643466abda56ec087bdb1279e1e1777d9c5ca",
+        "lastModified": 1797435583,
+        "narHash": "sha256-gZdCevL96I425Do+eQv1V3BaV5/bvQAYa6JmDLk4IZ0=",
+        "rev": "b87e3e77ad1906fff9d492fce06ff242b50f696a",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1143038.082643466abd/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1143713.b87e3e77ad19/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
