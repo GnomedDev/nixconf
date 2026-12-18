@@ -20,7 +20,6 @@
 
   services.nginx.virtualHosts.${config.services.vaultwarden.domain} = {
     useACMEHost = "t4t.fail";
-    quic = true;
-    http3 = true;
+    http2 = true;
   };
 }

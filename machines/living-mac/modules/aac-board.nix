@@ -8,8 +8,7 @@
 }:
 {
   services.nginx.virtualHosts."aac.t4t.cloud" = {
-    quic = true;
-    http3 = true;
+    http2 = true;
     forceSSL = true;
     useACMEHost = "t4t.fail";
 

@@ -44,16 +44,15 @@
 
   services.nginx.virtualHosts =
     let
-      h3WithSSL = {
-        quic = true;
-        http3 = true;
+      h2WithSSL = {
+        http2 = true;
         forceSSL = true;
         useACMEHost = "t4t.fail";
       };
     in
     {
-      "${config.services.nextcloud.hostName}" = h3WithSSL;
-      "${config.services.nextcloud-spreed-signaling.hostName}" = h3WithSSL;
+      "${config.services.nextcloud.hostName}" = h2WithSSL;
+      "${config.services.nextcloud-spreed-signaling.hostName}" = h2WithSSL;
     };
 
   services.coturn = {

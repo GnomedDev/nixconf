@@ -38,8 +38,7 @@ in
   services.nginx.virtualHosts."qbit.t4t.fail" = lib.optionalAttrs (!exposeToLan) {
     useACMEHost = "t4t.fail";
     forceSSL = true;
-    quic = true;
-    http3 = true;
+    http2 = true;
     locations."/" = {
       proxyPass = "http://localhost:${toString config.services.qbittorrent.webuiPort}";
       recommendedProxySettings = true;
