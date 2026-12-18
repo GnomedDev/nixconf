@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   # Set your time zone.
@@ -37,12 +37,20 @@
     ghostty.terminfo
   ];
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  networking.firewall.enable = false;
-  # Use systemd-resolved instead of legacy scripted networking.
+
+  # Use systemd-networkd and resolved instead of legacy scripted networking.
+  networking = {
+    firewall.enable = false;
+    useDHCP = lib.mkDefault false;
+  };
+  systemd.network = {
+    enable = true;
+    wait-online.anyInterface = true;
+    networks."10-lan" = {
+      matchConfig.Type = "ether";
+      networkConfig.DHCP = "yes";
+    };
+  };
   services.resolved = {
     enable = true;
     settings.Resolve = {
