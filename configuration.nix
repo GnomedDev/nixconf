@@ -43,7 +43,13 @@
   # Or disable the firewall altogether.
   networking.firewall.enable = false;
   # Use systemd-resolved instead of legacy scripted networking.
-  services.resolved.enable = true;
+  services.resolved = {
+    enable = true;
+    settings.Resolve = {
+      DNSSEC = true;
+      DNSOverTLS = true;
+    };
+  };
 
   # Disable documentation generation which is slow.
   documentation.man.cache.enable = false;
