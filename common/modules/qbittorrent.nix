@@ -14,10 +14,22 @@ in
     torrentingPort = 31766;
     serverConfig = {
       LegalNotice.Accepted = true;
-      BitTorrent.Session.GlobalUPSpeedLimit = 10000;
+      BitTorrent.Session = {
+        GlobalUPSpeedLimit = builtins.floor (80 * 122.1); # mbit to kibibyte;
+        AlternativeGlobalDLSpeedLimit = 0;
+        AlternativeGlobalUPSpeedLimit = 0;
+        BandwidthSchedulerEnabled = true;
+        IgnoreLimitsOnLAN = true;
+        IncludeOverheadInLimits = true;
+
+        DefaultSavePath = "${sharePath}/Torrenting";
+      };
       Preferences = {
         Queueing.QueueingEnabled = false;
-        Downloads.DefaultSavePath = "${sharePath}/Torrenting";
+        Scheduler = {
+          start_time = "@Variant(\\0\\0\\0\\xf\\0\\x36\\xee\\x80)";
+          end_time = "@Variant(\\0\\0\\0\\xf\\x1I\\x97\\0)";
+        };
         WebUI = {
           # Allow any connections from Tailscale skip authentication.
           AuthSubnetWhitelist = "100.64.0.0/10";
