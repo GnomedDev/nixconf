@@ -14,6 +14,7 @@ in
     torrentingPort = 31766;
     serverConfig = {
       LegalNotice.Accepted = true;
+      BitTorrent.Session.GlobalUPSpeedLimit = 10000;
       Preferences = {
         Queueing.QueueingEnabled = false;
         Downloads.DefaultSavePath = "${sharePath}/Torrenting";

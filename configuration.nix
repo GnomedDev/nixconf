@@ -37,7 +37,6 @@
     ghostty.terminfo
   ];
 
-
   # Use systemd-networkd and resolved instead of legacy scripted networking.
   networking = {
     firewall.enable = false;
