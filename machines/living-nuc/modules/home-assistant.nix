@@ -2,7 +2,9 @@
 # /var/certs contains HTTPS certificates
 # /var/predbat/apps.yaml is the predbat configuration with secrets
 {
+  lib,
   pkgs,
+  predbatSrc,
   myEnergiSrc,
   foxessModbusSrc,
   powerFlowCardSrc,
@@ -167,14 +169,59 @@
     };
   };
 
-  virtualisation.oci-containers.containers.predbat = {
-    image = "nipar44/predbat_addon:latest";
-    extraOptions = [ "--network=host" ];
-    ports = [ "5052" ];
-    pull = "always";
-    volumes = [
-      "/var/predbat/apps.yaml:/config/apps.yaml:rw"
-      "/etc/localtime:/etc/localtime:ro"
-    ];
+  systemd.services.predbat =
+    let
+      pkg = pkgs.callPackage ../packages/predbat.nix { inherit predbatSrc; };
+    in
+    {
+      after = [
+        "tailscaled.service"
+        "home-assistant.service"
+      ];
+      requires = [
+        "tailscaled.service"
+        "home-assistant.service"
+      ];
+      wantedBy = [ "multi-user.target" ];
+
+      serviceConfig = {
+        ExecStart = lib.getExe pkg;
+        User = "predbat";
+        UMask = "0077";
+
+        SystemCallFilter = "~@clock @cpu-emulation @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap";
+        SystemCallArchitectures = "native";
+        CapabilityBoundingSet = "";
+        NoNewPrivileges = true;
+
+        MemoryDenyWriteExecute = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        ProtectProc = "invisible";
+        RestrictNamespaces = true;
+        ProtectKernelLogs = true;
+        RestrictSUIDSGID = true;
+        RestrictRealtime = true;
+        LockPersonality = true;
+        ProtectHostname = true;
+        PrivateDevices = true;
+        ProtectSystem = true;
+        ProtectClock = true;
+        PrivateUsers = true;
+        ProtectHome = true;
+        PrivateTmp = true;
+
+        RestrictAddressFamilies = "AF_INET AF_INET6";
+        RemoveIPC = true;
+      };
+
+      environment.PREDBAT_APPS_FILE = "/var/predbat/apps.yaml";
+    };
+
+  users.groups.predbat = { };
+  users.users.predbat = {
+    isSystemUser = true;
+    group = "predbat";
   };
 }

@@ -34,6 +34,12 @@
       repo = "networkquality-rs";
       flake = false;
     };
+    predbatSrc = {
+      type = "github";
+      owner = "springfall2008";
+      repo = "batpred";
+      flake = false;
+    };
     foxessModbusSrc = {
       type = "github";
       owner = "nathanmarlor";
@@ -94,9 +100,7 @@
     {
       formatter = lib.mapAttrs (_: pkgs: pkgs.nixfmt-tree) pkgs;
       packages = lib.mapAttrs (system: pkgs: {
-        mach = pkgs.callPackage ./common/packages/mach.nix specialArgs;
-        ff4d = pkgs.callPackage ./common/packages/ffmpeg4discord.nix specialArgs;
-        azahar-bin = pkgs.callPackage ./common/packages/azahar-bin.nix specialArgs;
+        predbat = pkgs.callPackage ./machines/living-nuc/packages/predbat.nix specialArgs;
       }) pkgs;
 
       darwinConfigurations.gnome = darwin.lib.darwinSystem {

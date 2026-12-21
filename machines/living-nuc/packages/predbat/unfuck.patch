@@ -1,0 +1,13 @@
+diff --git a/apps/predbat/predbat.py b/apps/predbat/predbat.py
+index 5b2dba32..05fe0d1f 100644
+--- a/apps/predbat/predbat.py
++++ b/apps/predbat/predbat.py
+@@ -34,7 +34,7 @@ THIS_VERSION_DISPLAY = THIS_VERSION
+ 
+ # from memory_profiler import profile
+ 
+-IS_COMPILED = getattr(sys, "frozen", False)
++IS_COMPILED = True
+ 
+ # OpenBLAS (NumPy's BLAS on Linux) keeps its worker threads busy-waiting after every matrix product. In a LoadML training
+ # that spin was 43% of all CPU used (1173 s of CPU against 674 s with this, for the same 299 s of training), taken from

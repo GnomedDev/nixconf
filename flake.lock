@@ -214,6 +214,22 @@
         "type": "github"
       }
     },
+    "predbatSrc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797859846,
+        "narHash": "sha256-rzY+AHB7/iVWQxSs8XEHUATgXPdNgAiKK9XMx8zGk4A=",
+        "owner": "springfall2008",
+        "repo": "batpred",
+        "rev": "65521297c6180aa20d1b12a77f09e279e99b6d04",
+        "type": "github"
+      },
+      "original": {
+        "owner": "springfall2008",
+        "repo": "batpred",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "aac-board": "aac-board",
@@ -228,6 +244,7 @@
         "nixos-hardware-unpatched": "nixos-hardware-unpatched",
         "nixpkgs-unpatched": "nixpkgs-unpatched",
         "powerFlowCardSrc": "powerFlowCardSrc",
+        "predbatSrc": "predbatSrc",
         "t2fanrd": "t2fanrd",
         "tts-service": "tts-service"
       }
