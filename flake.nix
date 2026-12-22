@@ -98,6 +98,8 @@
       nixos-hardware = lib.mapAttrs (system: pkgs: nixos-hardware-unpatched) pkgs;
     in
     {
+      inherit pkgs;
+
       formatter = lib.mapAttrs (_: pkgs: pkgs.nixfmt-tree) pkgs;
       packages = lib.mapAttrs (system: pkgs: {
         predbat = pkgs.callPackage ./machines/living-nuc/packages/predbat.nix specialArgs;

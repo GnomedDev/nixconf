@@ -102,6 +102,7 @@ in
           tab_size = 4;
 
           project_panel.dock = "left";
+          default_open_behavior = "new_window";
 
           # Language specific configuration
           languages = {
