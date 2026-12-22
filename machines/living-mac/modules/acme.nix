@@ -18,7 +18,7 @@
     recommendedBrotliSettings = true;
     commonHttpConfig = ''
       ssl_early_data on;
-      add_header Alt-Svc 'h3=":443"; ma=86400' always;
+      add_header Alt-Svc 'h2=":443"; ma=86400' always;
       add_header_inherit merge;
     '';
   };
