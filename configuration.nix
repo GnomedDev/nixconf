@@ -63,6 +63,9 @@
   documentation.man.cache.enable = false;
   documentation.nixos.enable = false;
 
+  # Disable command-not-found as nix-index provides this.
+  programs.command-not-found.enable = false;
+
   # Enable emergency access for early boot failures, machines do not use secure boot or
   # encryption anyway so local access is already considered trusted.
   boot.initrd.systemd.emergencyAccess = true;
