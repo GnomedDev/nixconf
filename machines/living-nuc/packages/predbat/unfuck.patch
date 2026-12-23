@@ -1,5 +1,5 @@
 diff --git a/apps/predbat/predbat.py b/apps/predbat/predbat.py
-index 5b2dba32..05fe0d1f 100644
+index 5b2dba32..66870b7e 100644
 --- a/apps/predbat/predbat.py
 +++ b/apps/predbat/predbat.py
 @@ -34,7 +34,7 @@ THIS_VERSION_DISPLAY = THIS_VERSION
@@ -11,3 +11,12 @@ index 5b2dba32..05fe0d1f 100644
  
  # OpenBLAS (NumPy's BLAS on Linux) keeps its worker threads busy-waiting after every matrix product. In a LoadML training
  # that spin was 43% of all CPU used (1173 s of CPU against 674 s with this, for the same 299 s of training), taken from
+@@ -1586,7 +1586,7 @@ class PredBat(hass.Hass, Octopus, Energidataservice, Stromligning, Fetch, Plan,
+         self.save_current_config()
+ 
+         # Check our version, don't check for cloud version which can't update directly
+-        if not self.get_arg("user_id", None):
++        if False:
+             self.download_predbat_releases()
+ 
+         # Check if we are still running the template configuration, if so don't run the plan

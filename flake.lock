@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797920665,
-        "narHash": "sha256-yZuW6rHmTeupJsav/wrLQDd98EelpRHY67BN71h4G/A=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "69436795f4d77a0db0af50be012a19f746a44517",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -132,11 +132,11 @@
     "myEnergiSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1797886507,
-        "narHash": "sha256-mdKuNxi1vfA3S9DnRZc12QNiqfpgzOMuqpJ8foZjKtk=",
+        "lastModified": 1798030697,
+        "narHash": "sha256-ERAIr9FsTAhm5P4yrqUEyvPo14Ha3/ITCQeovYDSC/M=",
         "owner": "CJNE",
         "repo": "ha-myenergi",
-        "rev": "8077f71d40bf73bbe389bb2e1f8060d5a67f979a",
+        "rev": "420c66c34520715fdb9677497fbe5b0cd18daf94",
         "type": "github"
       },
       "original": {
@@ -187,11 +187,11 @@
     },
     "nixpkgs-unpatched": {
       "locked": {
-        "lastModified": 1797900593,
-        "narHash": "sha256-1uDr8fHKGMhqTYU1phRAVrpZVCwOsaj9l1MA8HP4M94=",
-        "rev": "41313869bff02ea15daf55894dbfa311bb6af095",
+        "lastModified": 1798016396,
+        "narHash": "sha256-G24u+QG7ZQVx0qrjtUJFiGPSt86ZQh0Q8vpwMnzRsMU=",
+        "rev": "8afdcc0a429582058cfd60abb9c5a8836a4db363",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1147353.41313869bff0/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1148117.8afdcc0a4295/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -217,11 +217,11 @@
     "predbatSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1797930528,
-        "narHash": "sha256-DAhROMeCoW6MQazOao7MV4eLNuUyG1u+zVejtBZpAK8=",
+        "lastModified": 1798010983,
+        "narHash": "sha256-B/uYzOhO1mEA+ra4SpQO+xUQblQoD3NV239s4mjGDmk=",
         "owner": "springfall2008",
         "repo": "batpred",
-        "rev": "1ec98190ae780a396ab9c540853398c563873a3f",
+        "rev": "c24766ddd8cafb5aa856b29d619612deaca68ba5",
         "type": "github"
       },
       "original": {

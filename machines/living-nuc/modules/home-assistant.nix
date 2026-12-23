@@ -32,6 +32,7 @@
       "weatherflow"
       "systemmonitor"
       "qbittorrent"
+      "upnp"
 
       # Performance optimisation
       "isal"
