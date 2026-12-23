@@ -21,28 +21,56 @@
     '';
   };
 
-  systemd.services.tts-service = {
-    wantedBy = [ "multi-user.target" ];
-    after = [
-      "network-online.target"
-      "tailscaled.service"
-    ];
-    requires = [
-      "network-online.target"
-      "tailscaled.service"
-    ];
-    serviceConfig = {
-      ExecStart = lib.getExe tts-service.packages.${pkgs.stdenv.targetPlatform.system}.default;
-      EnvironmentFile = [ "/var/certs/aws-aac-credentials.env" ];
-      LimitNOFILE = "infinity";
-    };
-    environment = {
-      LOG_LEVEL = "WARN";
+  systemd.services.tts-service =
+    let
+      gcpCredsId = "gcp_creds.json";
+    in
+    {
+      wantedBy = [ "multi-user.target" ];
+      after = [
+        "network-online.target"
+        "tailscaled.service"
+      ];
+      requires = [
+        "network-online.target"
+        "tailscaled.service"
+      ];
+      serviceConfig = {
+        ExecStart = lib.getExe tts-service.packages.${pkgs.stdenv.targetPlatform.system}.default;
+        EnvironmentFile = [ "/var/certs/aws-aac-credentials.env" ];
+        LimitNOFILE = "infinity";
 
-      BIND_ADDR = "localhost:58174";
-      IPV6_BLOCK = "DISABLE";
-      CACHE_MAX_CAPACITY = lib.toString 1000;
-      GOOGLE_APPLICATION_CREDENTIALS = "/var/certs/gcp-aac-credentials.json";
+        UMask = "0777";
+        DynamicUser = true;
+        CapabilityBoundingSet = "";
+        SystemCallArchitectures = "native";
+        RestrictAddressFamilies = "AF_INET AF_INET6";
+        SystemCallFilter = "~@clock @cpu-emulation @debug @module @mount @obsolete @privileged @raw-io @reboot @resources @swap";
+
+        MemoryDenyWriteExecute = true;
+        ProtectKernelTunables = true;
+        ProtectKernelModules = true;
+        ProtectControlGroups = true;
+        ProtectProc = "invisible";
+        RestrictNamespaces = true;
+        ProtectKernelLogs = true;
+        RestrictRealtime = true;
+        LockPersonality = true;
+        ProtectHostname = true;
+        PrivateDevices = true;
+        ProtectClock = true;
+        PrivateUsers = true;
+        ProtectHome = true;
+
+        LoadCredential = "${gcpCredsId}:/var/certs/gcp-aac-credentials.json";
+      };
+      environment = {
+        LOG_LEVEL = "WARN";
+
+        BIND_ADDR = "localhost:58174";
+        IPV6_BLOCK = "DISABLE";
+        CACHE_MAX_CAPACITY = lib.toString 1000;
+        GOOGLE_APPLICATION_CREDENTIALS = "%d/${gcpCredsId}";
+      };
     };
-  };
 }
