@@ -103,6 +103,7 @@ in
 
           project_panel.dock = "left";
           default_open_behavior = "new_window";
+          cli_default_open_behavior = "new_window";
 
           # Language specific configuration
           languages = {
