@@ -21,6 +21,7 @@
   services.upower.enable = true;
   boot.kernelParams = [ "consoleblank=60" ];
 
-  # Setup networking.
+  # Setup networking with jumbo frames.
   networking.hostName = "living-mac";
+  systemd.network.networks."10-lan".linkConfig.MTUBytes = 9216;
 }
