@@ -134,6 +134,7 @@
 
             ./common/modules/samba.nix
             ./common/modules/swapfile.nix
+            ./common/modules/tts-service.nix
             ./common/modules/qbittorrent.nix
             ./common/modules/home-manager.nix
             ./common/modules/systemd-boot.nix
