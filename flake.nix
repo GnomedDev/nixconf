@@ -198,6 +198,31 @@
           ];
         };
 
+        tts-service-5 = lib.nixosSystem {
+          pkgs = pkgs.x86_64-linux;
+          specialArgs = specialArgs // {
+            ipBlock = "2a0a:4cc0:c1:9546::";
+            tailscaleHostname = "tts-service-5";
+          };
+          modules = [
+            ./configuration.nix
+
+            ./common/modules/tts-service.nix
+            ./common/modules/home-manager.nix
+            ./common/modules/disable-sleep.nix
+            ./common/modules/tailscale-server.nix
+
+            ./common/users/gnome/general
+            ./common/users/gnome/general/linux.nix
+
+            ./machines/tts-service/modules
+            ./machines/tts-service/modules/environment.nix
+            ./machines/tts-service/modules/hw-config-x64.nix
+
+            home-manager.nixosModules.home-manager
+          ];
+        };
+
         vm-aarch64-linux = lib.nixosSystem {
           pkgs = pkgs.aarch64-linux;
           specialArgs = specialArgs // {
