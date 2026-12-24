@@ -4,7 +4,7 @@
     forceSSL = true;
     http2 = true;
     locations."/" = {
-      proxyPass = "https://192.168.0.1:443";
+      proxyPass = "https://_gateway:443";
       proxyWebsockets = true;
     };
   };
