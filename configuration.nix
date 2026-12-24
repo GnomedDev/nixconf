@@ -60,8 +60,7 @@
   };
 
   # Disable documentation generation which is slow.
-  documentation.man.cache.enable = false;
-  documentation.nixos.enable = false;
+  documentation.enable = false;
 
   # Disable command-not-found as nix-index provides this.
   programs.command-not-found.enable = false;
