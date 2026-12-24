@@ -2,7 +2,6 @@
   tailscaleHostname,
   ipBlock,
   pkgs,
-  lib,
   ...
 }:
 let
@@ -20,29 +19,19 @@ in
   };
 
   boot.kernel.sysctl."net.ipv6.ip_nonlocal_bind" = "1";
-  networking.useNetworkd = true;
-  systemd.network = {
-    enable = true;
-    networks."10-ethernet" = {
-      enable = true;
-      matchConfig.Name = interface;
-      networkConfig = {
-        DHCP = "yes";
-        Address = cidr;
-        IPv6PrivacyExtensions = "kernel";
-      };
-    };
+  systemd.network.networks."10-lan" = {
+    networkConfig.Address = cidr;
+    routes = [
+      {
+        Type = "local";
+        Destination = cidr;
+      }
+    ];
   };
 
   services.ndppd = {
     enable = true;
     proxies.${interface}.rules.${cidr}.method = "static";
-  };
-
-  systemd.services.setup-local-bind.serviceConfig = {
-    Type = "oneshot";
-    RemainAfterExit = true;
-    ExecStart = "${lib.getExe' pkgs.iproute2 "ip"} route add local ${cidr} dev lo";
   };
 
   security.sudo.wheelNeedsPassword = false;

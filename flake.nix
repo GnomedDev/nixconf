@@ -201,6 +201,7 @@
         tts-service-5 = lib.nixosSystem {
           pkgs = pkgs.x86_64-linux;
           specialArgs = specialArgs // {
+            nixpkgs = nixpkgs.x86_64-linux;
             ipBlock = "2a0a:4cc0:c1:9546::";
             tailscaleHostname = "tts-service-5";
           };

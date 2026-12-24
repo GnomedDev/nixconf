@@ -1,14 +1,6 @@
-{
-  lib,
-  pkgs,
-  config,
-  tailscaleHostname,
-  ipBlock,
-  ...
-}:
+{ tailscaleHostname, ipBlock, ... }:
 let
   cidr = "${ipBlock}/64";
-  getServiceName = name: config.systemd.services.${name}.name;
 in
 {
   services.tts-service = {
@@ -23,7 +15,4 @@ in
       cacheMaxCapacity = 4000 * 8; # Around 8gb of memory usage
     };
   };
-
-  systemd.services.tts-service.after = [ (getServiceName "setup-local-bind") ];
-  systemd.services.tts-service.requires = [ (getServiceName "setup-local-bind") ];
 }
