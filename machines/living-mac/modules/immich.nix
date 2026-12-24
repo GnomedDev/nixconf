@@ -20,7 +20,6 @@
     locations."/" = {
       proxyPass = "http://localhost:${toString config.services.immich.port}";
       proxyWebsockets = true;
-      recommendedProxySettings = true;
     };
     extraConfig = ''
       # allow large file uploads

@@ -54,7 +54,6 @@ in
     http2 = true;
     locations."/" = {
       proxyPass = "http://localhost:${toString config.services.qbittorrent.webuiPort}";
-      recommendedProxySettings = true;
     };
   };
 
