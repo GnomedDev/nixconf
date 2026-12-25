@@ -45,7 +45,14 @@ in
       programs.kodi = {
         enable = true;
         package = kodiPkg;
-        settings.filecache.buffermode = "5"; # Buffer all content, including local FS
+
+        settings = {
+          filecache.buffermode = "5"; # Buffer all content, including local FS
+
+          services.webserver = "true";
+          services.webserverport = "42968";
+          services.webserverauthentication = "false";
+        };
         sources.video.source = [
           {
             name = "External HDD";
