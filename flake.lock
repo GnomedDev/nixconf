@@ -84,11 +84,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798514847,
-        "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
+        "lastModified": 1798573129,
+        "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
+        "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
         "type": "github"
       },
       "original": {
@@ -187,11 +187,11 @@
     },
     "nixpkgs-unpatched": {
       "locked": {
-        "lastModified": 1798528544,
-        "narHash": "sha256-uiEyQeZocU5FuDuJSuXAyOvZkKopU7cXXIbrBJP5vVg=",
-        "rev": "519e22a7b13385341562744430ba2ea525ce4237",
+        "lastModified": 1798556937,
+        "narHash": "sha256-kElnHRddINBIOIg7/UJb1/sMRddsDLGJvPcj7HQdxR8=",
+        "rev": "c0eafb79b26b6750abc8e131123b2c407ecdcc4b",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1154535.519e22a7b133/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1154732.c0eafb79b26b/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -246,6 +246,7 @@
         "powerFlowCardSrc": "powerFlowCardSrc",
         "predbatSrc": "predbatSrc",
         "t2fanrd": "t2fanrd",
+        "timeout-helper": "timeout-helper",
         "tts-service": "tts-service"
       }
     },
@@ -282,6 +283,29 @@
         "owner": "GnomedDev",
         "ref": "feat/min-max-override",
         "repo": "t2fanrd",
+        "type": "github"
+      }
+    },
+    "timeout-helper": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs-unpatched"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798583198,
+        "narHash": "sha256-ka9XqPpPzg8yM+EGTWjXfUTo0OXMxb2rECPCNnAS7CY=",
+        "owner": "GnomedDev",
+        "repo": "timeout-helper",
+        "rev": "d6359e05db829801b9057220448f307965e3197a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GnomedDev",
+        "repo": "timeout-helper",
         "type": "github"
       }
     },

@@ -21,6 +21,10 @@
     tts-service.inputs.nixpkgs.follows = "nixpkgs-unpatched";
     tts-service.inputs.flake-utils.follows = "flake-utils";
 
+    timeout-helper.url = "github:GnomedDev/timeout-helper";
+    timeout-helper.inputs.nixpkgs.follows = "nixpkgs-unpatched";
+    timeout-helper.inputs.flake-utils.follows = "flake-utils";
+
     flake-utils.url = "github:numtide/flake-utils";
 
     aac-board.url = "git+ssh://git@github.com/saltyfoxes/aac-board";
@@ -157,6 +161,7 @@
             ./machines/living-mac/modules/nextcloud.nix
             ./machines/living-mac/modules/aac-board.nix
             ./machines/living-mac/modules/vaultwarden.nix
+            ./machines/living-mac/modules/timeout-helper.nix
             ./machines/living-mac/modules/hardware-configuration.nix
 
             (import "${nixos-hardware.x86_64-linux}/apple/t2")
