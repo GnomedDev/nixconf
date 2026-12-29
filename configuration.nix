@@ -41,6 +41,7 @@
   networking = {
     firewall.enable = false;
     useDHCP = lib.mkDefault false;
+    timeServers = lib.mkDefault [ ];
   };
   systemd.network = {
     enable = true;
@@ -57,6 +58,18 @@
       DNSSEC = true;
       DNSOverTLS = true;
     };
+  };
+  services.timesyncd = {
+    enable = true;
+    servers = [ "time.cloudflare.com" ];
+
+    # Manual resolution of the above domain name, for bootstrapping time before DoT/DoH.
+    fallbackServers = [
+      "162.159.200.1"
+      "162.159.200.123"
+      "2606:4700:f1::1"
+      "2606:4700:f1::123"
+    ];
   };
 
   # Disable documentation generation which is slow.
